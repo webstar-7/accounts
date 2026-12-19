@@ -38,7 +38,8 @@
   NTC.on = () => on;
   NTC.active = () => !demo && !!CFG && !!window.supabase;
   NTC.rid = () => Date.now().toString(36).slice(-6) + Math.random().toString(36).slice(2, 7);
-  NTC.sms = () => false;                  // SMS from the cloud editions comes later
+  NTC.sms = () => false;
+  NTC.refresh = () => (org ? Promise.all([flush(), pull()]) : Promise.resolve());   // catch up now (e.g. before selling a seat)                  // SMS from the cloud editions comes later
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   const ghs = n => 'GH\u20B5' + Number(n).toLocaleString('en-GH');
@@ -302,7 +303,7 @@
           for (let i = 0; i < rows.length; i++) {
             const r = await sb.from('biz_records').upsert([rows[i]], { onConflict: 'org_id,tbl,id' });
             if (r.error && isNetErr(r.error)) { netState = 'offline'; break; }
-            if (r.error) { K.toast('Could not save a change: ' + r.error.message, 'bad'); await restore(keys[i]); }
+            if (r.error) { K.toast(/biz_ticket_seat/.test(r.error.message) ? 'That seat was already sold on another device. The ticket was cancelled: choose another seat or give the money back.' : 'Could not save a change: ' + r.error.message, 'bad'); await restore(keys[i]); }
             if (outbox[keys[i]] === sent[i]) delete outbox[keys[i]];
           }
           if (netState === 'offline') break;
