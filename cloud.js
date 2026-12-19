@@ -52,6 +52,10 @@
   NTC.boot = api => {
     if (!NTC.active()) return false;
     A = api; C = api.C; K = api.K; on = true;
+    // older app engines lack these styles; harmless where they already exist
+    const css = document.createElement('style');
+    css.textContent = '.pwwrap{position:relative;display:flex}.pwwrap input{flex:1;padding-right:56px}.pwtoggle{position:absolute;right:4px;top:4px;bottom:4px;border:0;background:#eceff3;color:#455266;font-size:12px;font-weight:650;border-radius:6px;padding:0 10px;cursor:pointer}.pwtoggle:hover{background:#dfe4ea}';
+    document.head.appendChild(css);
     sb = window.supabase.createClient(SB_URL, SB_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'nt-biz-auth' },
     });
@@ -422,7 +426,7 @@
         { a: 'Login', b: esc(String(me.email || '').endsWith(STAFF_DOMAIN(CFG.app)) ? me.email.split('@')[0] : me.email) }]).replace(/<thead>.*?<\/thead>/, '') +
       '<div class="bar" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="ntpw">Change my password</button>' + (orgs.length > 1 ? '<button class="btn" id="ntswitch">Switch business</button>' : '') + '</div></div>' +
       '<div class="card"><h3>Your data</h3><p class="muted" style="margin-bottom:12px">Saved online automatically, and kept on this device so you can work without internet. Download a copy whenever you like.</p><button class="btn" id="ntbackup">Download a copy</button></div>' +
-      '<div class="card"><h3>Install on this device</h3><p class="muted" style="margin-bottom:12px">Add an icon so ' + esc(C.product) + ' opens like a regular app.</p><button class="btn" id="ntinstall">Add to desktop</button></div>' +
+      (K.installApp ? '<div class="card"><h3>Install on this device</h3><p class="muted" style="margin-bottom:12px">Add an icon so ' + esc(C.product) + ' opens like a regular app.</p><button class="btn" id="ntinstall">Add to desktop</button></div>' : '') +
       '</div></div>';
     const $ = s => el.querySelector(s);
     if ($('#ntsave')) $('#ntsave').onclick = () => { st.org = $('#s_org').value.trim() || org.name; st.phone = $('#s_phone').value.trim(); st.location = $('#s_loc').value.trim(); K.save(); A.chromeAll(); K.toast('Saved', 'ok'); };
@@ -430,7 +434,7 @@
     $('#ntpw').onclick = changeMyPassword;
     if ($('#ntswitch')) $('#ntswitch').onclick = () => { diffNow(); afterSignIn(authUser, true); };
     $('#ntbackup').onclick = () => { const b = new Blob([JSON.stringify({ app: CFG.app, org: org.name, at: new Date().toISOString(), data: S }, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = CFG.app + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); };
-    $('#ntinstall').onclick = () => K.installApp();
+    if ($('#ntinstall')) $('#ntinstall').onclick = () => K.installApp();
     if (me.isOwner) { $('#ntadd').onclick = addUser; loadUsers(el); }
   };
 
