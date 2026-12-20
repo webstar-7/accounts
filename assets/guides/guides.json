@@ -1,0 +1,91 @@
+[
+ {
+  "id": "accounts-owner",
+  "app": "NYANSATEK Accounts",
+  "user": "Owners & Accountants",
+  "helpLine": "Chart of accounts · Journal entries · Trial balance · Statements",
+  "sections": [
+   {
+    "title": "Signing in",
+    "steps": [
+     {
+      "label": "Sign in with your email and the password we sent you"
+     },
+     {
+      "label": "Choose your own password the first time"
+     },
+     {
+      "label": "Forgot it? Tap Forgot password"
+     }
+    ]
+   },
+   {
+    "title": "Your chart of accounts",
+    "steps": [
+     {
+      "label": "A ready chart of accounts is set up for you"
+     },
+     {
+      "label": "Add an account: code, name and type"
+     }
+    ]
+   },
+   {
+    "title": "Posting a journal entry",
+    "steps": [
+     {
+      "label": "Journal Entries → New entry"
+     },
+     {
+      "label": "One line per account: debit or credit"
+     },
+     {
+      "label": "It only saves when debits equal credits"
+     },
+     {
+      "label": "A mistake? Reverse it, don't delete it"
+     }
+    ]
+   },
+   {
+    "title": "Ledger, trial balance and statements",
+    "steps": [
+     {
+      "label": "General Ledger: every entry for one account"
+     },
+     {
+      "label": "Trial Balance: both columns must agree"
+     },
+     {
+      "label": "Financial Statements: profit and loss, balance sheet"
+     }
+    ]
+   },
+   {
+    "title": "Staff logins and your plan",
+    "steps": [
+     {
+      "label": "Settings → Users → Add user"
+     },
+     {
+      "label": "Each role sees only its own screens"
+     },
+     {
+      "label": "Someone leaves? Edit → switch them off"
+     },
+     {
+      "label": "Your plan: renew from Settings"
+     }
+    ]
+   },
+   {
+    "title": "No internet? Keep working",
+    "steps": [
+     {
+      "label": "Offline: keep working, it catches up later"
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -953,6 +953,27 @@ const out=n=>'<span style="color:var(--bad);font-weight:700">'+money(n)+'</span>
 const row2=(label,val,bold)=>'<div style="display:flex;justify-content:space-between;gap:10px;margin:4px 0'+(bold?';font-weight:800;font-size:16px':'')+'"><span>'+label+'</span><span>'+val+'</span></div>';
 const entryAmount=j=>r2(sum(j.lines,l=>Number(l.debit)||0));
 
+
+// How to use: the narrated video for the signed-in person's role, the other roles' videos, and the written steps
+const NT_GUIDE_ROLES={},NT_GUIDE_DEFAULT='accounts-owner';
+function ntHowto(el){
+  const e=K.esc;
+  el.innerHTML=K.empty('Loading the guides\u2026');
+  fetch('assets/guides/guides.json').then(r=>r.json()).then(G=>{
+   const u=K.user()||{};const mine=(u.isOwner?null:NT_GUIDE_ROLES[u.role])||NT_GUIDE_DEFAULT;
+   let cur=mine;
+   const draw=()=>{
+    const g=G.find(x=>x.id===cur)||G[0];
+    el.innerHTML='<div class="card" style="padding:14px"><video controls playsinline preload="none" poster="assets/guides/'+g.id+'.jpg" style="width:100%;border-radius:10px;background:#000;aspect-ratio:16/9;display:block" aria-label="Video guide: '+e(g.app)+' for '+e(g.user)+'"><source src="assets/guides/'+g.id+'.mp4" type="video/mp4"></video>'+
+     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><div><b>'+e(g.app)+' \u2014 for '+e(g.user)+'</b><div class="small muted">'+e(g.helpLine||'')+'</div></div>'+
+     (G.length>1?'<div class="chips">'+G.map(x=>'<button type="button" class="'+(x.id===cur?'on':'')+'" data-g="'+x.id+'">'+e(x.user)+'</button>').join('')+'</div>':'')+'</div></div>'+
+     '<div class="grid2" style="margin-top:14px">'+g.sections.map(s=>'<div class="card"><h3>'+e(s.title)+'</h3><ol style="margin:6px 0 0 18px;line-height:1.6">'+s.steps.map(st=>'<li>'+e(st.label)+'</li>').join('')+'</ol>'+(s.tip?'<p class="small muted" style="margin-top:8px">'+e(s.tip.label)+'</p>':'')+'</div>').join('')+'</div>';
+    el.querySelectorAll('[data-g]').forEach(b=>{b.onclick=()=>{cur=b.dataset.g;draw();window.scrollTo(0,0);};});
+   };
+   draw();
+  }).catch(()=>{el.innerHTML=K.empty('The guides need the internet the first time','Connect and open How to use again.');});
+}
+
 const APP_CONFIG={
  cloudSeed(K){const s=this.seed(K);return {accounts:s.accounts};},
  cloudTagline:'Every transaction posted as a proper double-entry, with a live trial balance and financial statements. Saved online and on your device, so it keeps working without internet.',
@@ -968,7 +989,7 @@ const APP_CONFIG={
   {id:'trial',label:'Trial Balance',icon:'scan'},
   {id:'statements',label:'Financial Statements',icon:'chart'},
   {id:'accounts',label:'Chart of Accounts',icon:'book'}
- ],
+ ,{id:'howto',label:'How to use',icon:'book'}],
 
  seed(K){
   const t=today();
@@ -1048,6 +1069,7 @@ const APP_CONFIG={
  },
 
  views:{
+  howto(el){ntHowto(el);},
 
   accounts(el){
    K.crud(el,{table:'accounts',noun:'account',addLabel:'Add account',search:['code','name'],sort:(a,b)=>a.code.localeCompare(b.code),
