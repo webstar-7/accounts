@@ -1,0 +1,33 @@
+{
+"setup": {"t": "Mettre en place votre comptabilité (dans cet ordre)", "jump": "Mise en route", "body": [["p", "Votre comptabilité démarre avec un plan comptable standard. Vérifiez-le, saisissez les soldes d’ouverture, puis passez chaque opération en écriture de journal."], ["ol", [
+ "Vérifiez le nom, le téléphone et le logo de votre entreprise dans Réglages. {go:settings|Ouvrir les Réglages}",
+ "Ouvrez le <b>Plan comptable</b> et ajoutez les comptes dont vous avez besoin (un compte bancaire, un emprunt, un type de produit). {go:accounts}",
+ "Passez vos <b>soldes d’ouverture</b> en une seule écriture datée du jour de démarrage : caisse, banque, stock et créances au débit ; emprunts, dettes et capital au crédit. {go:journal}",
+ "Ajoutez un identifiant pour votre comptable. {go:settings|Ouvrir les Réglages}",
+ "Ensuite, passez les opérations de chaque jour. La balance et les états financiers se mettent à jour d’eux-mêmes."]]]},
+"screens": {"t": "Ce que fait chaque écran", "jump": "Écrans", "body": [["screens", [
+ ["dashboard", "Vue d’ensemble", "Solde de caisse, écritures récentes et totaux de la période en un coup d’œil."],
+ ["journal", "Écritures de journal", "Passer une opération : comptes débités et crédités, montant et libellé. Contrepasser une erreur."],
+ ["ledger", "Grand livre", "Chaque mouvement d’un compte, avec le solde cumulé."],
+ ["trial", "Balance", "Tous les soldes ; le total des débits égale toujours le total des crédits."],
+ ["statements", "États financiers", "Compte de résultat et bilan pour n’importe quelle période, prêts à imprimer."],
+ ["accounts", "Plan comptable", "Votre liste de comptes : ajouter, renommer et choisir le type de chacun."],
+ ["settings", "Réglages", "Informations, logo, identifiants du personnel, votre formule et les sauvegardes."]]]]},
+"post": {"t": "Passer une écriture", "jump": "Passer une écriture", "body": [["ol", [
+ "Ouvrez <b>Écritures de journal</b> et remplissez le formulaire en haut. {go:journal}",
+ "Choisissez la date et saisissez un court libellé (ce qui s’est passé, ex. « Loyer de décembre »).",
+ "Sur chaque ligne, choisissez un compte et saisissez le montant au <b>Débit</b> ou au <b>Crédit</b>. Ajoutez autant de lignes que nécessaire.",
+ "Les totaux doivent correspondre. Le bouton <b>Passer l’écriture</b> ne fonctionne que si les débits égalent les crédits : la comptabilité est toujours équilibrée.",
+ "Touchez <b>Passer l’écriture</b>. Elle reçoit un numéro et apparaît dans les écritures récentes."]],
+ ["tip", "Une erreur ? Ne supprimez pas : touchez <b>Contrepasser</b> sur l’écriture. Cela passe l’écriture inverse, et l’historique reste clair pour un audit."]]},
+"examples": {"t": "Écritures courantes", "jump": "Écritures courantes", "body": [["ul", [
+ "<b>Vente au comptant</b> : débit Caisse, crédit Chiffre d’affaires.",
+ "<b>Vente à crédit</b> : débit Créances clients, crédit Chiffre d’affaires. Au paiement : débit Caisse (ou Banque), crédit Créances clients.",
+ "<b>Payer une charge</b> (loyer, carburant, salaires) : débit du compte de charge, crédit Caisse ou Banque.",
+ "<b>Acheter du stock à crédit</b> : débit Stock, crédit Dettes fournisseurs. Quand vous payez le fournisseur : débit Dettes fournisseurs, crédit Caisse ou Banque.",
+ "<b>Le propriétaire apporte de l’argent</b> : débit Caisse ou Banque, crédit Capital."]]]},
+"reports": {"t": "Contrôle et rapports", "jump": "Contrôle et rapports", "body": [["ol", [
+ "Pour voir tout ce qui s’est passé sur un compte (la Caisse, par exemple), ouvrez le <b>Grand livre</b> et choisissez le compte. {go:ledger}",
+ "La <b>Balance</b> liste tous les soldes. Elle doit toujours indiquer <b>Équilibrée</b>. {go:trial}",
+ "Pour le compte de résultat ou le bilan, ouvrez <b>États financiers</b>, choisissez la période et imprimez. {go:statements}"]]]}
+}

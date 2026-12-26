@@ -1,0 +1,252 @@
+{
+ "top": "Owner",
+ "product": "General Ledger & Accounts",
+ "sections": [
+  {
+   "id": "setup",
+   "t": "Mettre en place votre comptabilité (dans cet ordre)",
+   "who": [
+    "top",
+    "Accountant"
+   ],
+   "open": true,
+   "body": [
+    [
+     "p",
+     "Votre comptabilité démarre avec un plan comptable standard. Vérifiez-le, saisissez les soldes d’ouverture, puis passez chaque opération en écriture de journal."
+    ],
+    [
+     "ol",
+     [
+      "Vérifiez le nom, le téléphone et le logo de votre entreprise dans Réglages. {go:settings|Ouvrir les Réglages}",
+      "Ouvrez le <b>Plan comptable</b> et ajoutez les comptes dont vous avez besoin (un compte bancaire, un emprunt, un type de produit). {go:accounts}",
+      "Passez vos <b>soldes d’ouverture</b> en une seule écriture datée du jour de démarrage : caisse, banque, stock et créances au débit ; emprunts, dettes et capital au crédit. {go:journal}",
+      "Ajoutez un identifiant pour votre comptable. {go:settings|Ouvrir les Réglages}",
+      "Ensuite, passez les opérations de chaque jour. La balance et les états financiers se mettent à jour d’eux-mêmes."
+     ]
+    ]
+   ],
+   "jump": "Mise en route"
+  },
+  {
+   "id": "screens",
+   "t": "Ce que fait chaque écran",
+   "body": [
+    [
+     "screens",
+     [
+      [
+       "dashboard",
+       "Vue d’ensemble",
+       "Solde de caisse, écritures récentes et totaux de la période en un coup d’œil."
+      ],
+      [
+       "journal",
+       "Écritures de journal",
+       "Passer une opération : comptes débités et crédités, montant et libellé. Contrepasser une erreur."
+      ],
+      [
+       "ledger",
+       "Grand livre",
+       "Chaque mouvement d’un compte, avec le solde cumulé."
+      ],
+      [
+       "trial",
+       "Balance",
+       "Tous les soldes ; le total des débits égale toujours le total des crédits."
+      ],
+      [
+       "statements",
+       "États financiers",
+       "Compte de résultat et bilan pour n’importe quelle période, prêts à imprimer."
+      ],
+      [
+       "accounts",
+       "Plan comptable",
+       "Votre liste de comptes : ajouter, renommer et choisir le type de chacun."
+      ],
+      [
+       "settings",
+       "Réglages",
+       "Informations, logo, identifiants du personnel, votre formule et les sauvegardes."
+      ]
+     ]
+    ]
+   ],
+   "jump": "Écrans"
+  },
+  {
+   "id": "post",
+   "t": "Passer une écriture",
+   "who": [
+    "top",
+    "Accountant"
+   ],
+   "body": [
+    [
+     "ol",
+     [
+      "Ouvrez <b>Écritures de journal</b> et remplissez le formulaire en haut. {go:journal}",
+      "Choisissez la date et saisissez un court libellé (ce qui s’est passé, ex. « Loyer de décembre »).",
+      "Sur chaque ligne, choisissez un compte et saisissez le montant au <b>Débit</b> ou au <b>Crédit</b>. Ajoutez autant de lignes que nécessaire.",
+      "Les totaux doivent correspondre. Le bouton <b>Passer l’écriture</b> ne fonctionne que si les débits égalent les crédits : la comptabilité est toujours équilibrée.",
+      "Touchez <b>Passer l’écriture</b>. Elle reçoit un numéro et apparaît dans les écritures récentes."
+     ]
+    ],
+    [
+     "tip",
+     "Une erreur ? Ne supprimez pas : touchez <b>Contrepasser</b> sur l’écriture. Cela passe l’écriture inverse, et l’historique reste clair pour un audit."
+    ]
+   ],
+   "jump": "Passer une écriture"
+  },
+  {
+   "id": "examples",
+   "t": "Écritures courantes",
+   "who": [
+    "top",
+    "Accountant"
+   ],
+   "body": [
+    [
+     "ul",
+     [
+      "<b>Vente au comptant</b> : débit Caisse, crédit Chiffre d’affaires.",
+      "<b>Vente à crédit</b> : débit Créances clients, crédit Chiffre d’affaires. Au paiement : débit Caisse (ou Banque), crédit Créances clients.",
+      "<b>Payer une charge</b> (loyer, carburant, salaires) : débit du compte de charge, crédit Caisse ou Banque.",
+      "<b>Acheter du stock à crédit</b> : débit Stock, crédit Dettes fournisseurs. Quand vous payez le fournisseur : débit Dettes fournisseurs, crédit Caisse ou Banque.",
+      "<b>Le propriétaire apporte de l’argent</b> : débit Caisse ou Banque, crédit Capital."
+     ]
+    ]
+   ],
+   "jump": "Écritures courantes"
+  },
+  {
+   "id": "reports",
+   "t": "Contrôle et rapports",
+   "body": [
+    [
+     "ol",
+     [
+      "Pour voir tout ce qui s’est passé sur un compte (la Caisse, par exemple), ouvrez le <b>Grand livre</b> et choisissez le compte. {go:ledger}",
+      "La <b>Balance</b> liste tous les soldes. Elle doit toujours indiquer <b>Équilibrée</b>. {go:trial}",
+      "Pour le compte de résultat ou le bilan, ouvrez <b>États financiers</b>, choisissez la période et imprimez. {go:statements}"
+     ]
+    ]
+   ],
+   "jump": "Contrôle et rapports"
+  },
+  {
+   "id": "signin",
+   "t": "Connexion et mot de passe",
+   "body": [
+    [
+     "ol",
+     [
+      "Les <b>propriétaires</b> se connectent avec leur e-mail et le mot de passe envoyé par NYANSATEK. Le <b>personnel</b> se connecte avec le nom d’utilisateur donné par le propriétaire (par exemple <b>ama.nhyira</b>).",
+      "À la première connexion, vous devez choisir votre propre mot de passe. Utilisez au moins 8 caractères et ne le partagez pas : tout ce que vous faites est enregistré à votre nom.",
+      "Oublié ? Les propriétaires touchent <b>Mot de passe oublié ?</b> sur la page de connexion et suivent l’e-mail. Le personnel demande au propriétaire, qui le réinitialise depuis Réglages → Utilisateurs.",
+      "Pour changer de mot de passe à tout moment : Réglages → <b>Changer mon mot de passe</b>. {go:settings|Ouvrir les Réglages}",
+      "Vous gérez plusieurs entreprises avec le même identifiant ? Réglages → <b>Changer d’entreprise</b>."
+     ]
+    ]
+   ],
+   "jump": "Connexion"
+  },
+  {
+   "id": "users",
+   "t": "Identifiants et rôles du personnel",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "p",
+     "Donnez à chaque membre du personnel son propre identifiant. Chaque rôle ne voit que les écrans dont il a besoin : l’argent et les dossiers restent protégés."
+    ],
+    [
+     "ol",
+     [
+      "Allez dans Réglages → <b>Utilisateurs</b> → <b>Ajouter un utilisateur</b>. {go:settings|Ouvrir les Réglages}",
+      "Saisissez son nom complet, un nom d’utilisateur (lettres et chiffres, ex. <b>ama.nhyira</b>), son rôle et un mot de passe temporaire.",
+      "Donnez-lui le nom d’utilisateur et le mot de passe temporaire. Il choisira son propre mot de passe à sa première connexion.",
+      "Quelqu’un part ? Touchez <b>Modifier</b> à côté de son nom et mettez <b>Peut se connecter</b> sur <b>Non</b>. Son travail passé reste enregistré.",
+      "Quelqu’un a oublié son mot de passe ? Touchez <b>Réinitialiser le mot de passe</b> et donnez-lui un nouveau mot de passe temporaire."
+     ]
+    ]
+   ],
+   "jump": "Identifiants du personnel"
+  },
+  {
+   "id": "logo",
+   "t": "Votre logo et les informations de l’entreprise",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "ol",
+     [
+      "Allez dans Réglages. {go:settings|Ouvrir les Réglages}",
+      "Dans <b>Informations sur l’entreprise</b>, vérifiez le nom, le téléphone et l’adresse. Ils s’impriment sur chaque reçu.",
+      "Dans <b>Logo</b>, touchez <b>Ajouter un logo</b> et choisissez votre logo. Un logo carré sur fond blanc ou transparent rend le mieux (PNG ou JPG).",
+      "Votre logo apparaît désormais sur les reçus, factures et impressions, et dans le menu à gauche.",
+      "Dans <b>Pays et monnaie</b>, le propriétaire choisit le pays et la monnaie de l’entreprise : tous les montants de l’application s’affichent dans cette monnaie."
+     ]
+    ]
+   ],
+   "jump": "Logo"
+  },
+  {
+   "id": "offline",
+   "t": "Pas d’internet ? Continuez à travailler",
+   "body": [
+    [
+     "p",
+     "Tout est enregistré sur cet appareil comme en ligne : le travail ne s’arrête jamais quand le réseau coupe."
+    ],
+    [
+     "ol",
+     [
+      "Regardez le voyant en haut à droite : <b>Enregistré en ligne</b> signifie que tout est en sécurité en ligne.",
+      "<b>Hors ligne</b> signifie que vous pouvez continuer : vos modifications attendent sur cet appareil et partent toutes seules au retour d’internet. Les SMS attendent aussi.",
+      "Ne videz pas le navigateur et ne vous déconnectez pas tant que des modifications attendent, sinon elles seront perdues.",
+      "Travaillez sur plusieurs appareils à la fois (un téléphone et l’ordinateur du bureau, par exemple) : chacun se met à jour en quelques secondes.",
+      "Réglages → <b>Télécharger une copie</b> enregistre une sauvegarde de toutes vos données quand vous le souhaitez. {go:settings|Ouvrir les Réglages}",
+      "Installez-la comme une application : Réglages → <b>Ajouter au bureau</b> (ou « Installer / Ajouter à l’écran d’accueil » de votre navigateur)."
+     ]
+    ]
+   ],
+   "jump": "Pas d’internet"
+  },
+  {
+   "id": "plan",
+   "t": "Votre formule et son renouvellement",
+   "who": [
+    "top"
+   ],
+   "body": [
+    [
+     "ol",
+     [
+      "Réglages → <b>Votre formule</b> affiche votre formule et la date jusqu’à laquelle elle est payée. {go:settings|Ouvrir les Réglages}",
+      "Touchez <b>Renouveler</b> et payez par Mobile Money ou carte. Payer en avance ajoute un mois (ou une année) complet à votre date actuelle : aucun jour n’est perdu.",
+      "Vous recevez des rappels à l’approche de la date. Si elle est dépassée, la connexion s’arrête jusqu’au renouvellement, mais vos données restent en sécurité."
+     ]
+    ]
+   ],
+   "jump": "Votre formule"
+  },
+  {
+   "id": "help",
+   "t": "Obtenir de l’aide",
+   "body": [
+    [
+     "p",
+     "Appelez NYANSATEK ou écrivez-nous sur WhatsApp au <b>+233 536 340 578</b>. La personne qui vous a vendu l’application est aussi là pour vous aider à démarrer et à former votre personnel."
+    ]
+   ],
+   "jump": "Aide"
+  }
+ ]
+}
